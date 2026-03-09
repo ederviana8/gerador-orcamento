@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gerador de Orçamento - Comunicação Visual</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:800px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+color:#222;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:5px 0 15px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#0077ff;
+color:white;
+padding:12px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+width:100%;
+font-size:16px;
+}
+
+.resultado{
+margin-top:20px;
+background:#f9f9f9;
+padding:20px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Gerador de Orçamento</h1>
+
+<label>Cliente</label>
+<input id="cliente">
+
+<label>Descrição do serviço</label>
+<input id="descricao">
+
+<label>Quantidade</label>
+<input id="qtd" type="number">
+
+<label>Valor unitário</label>
+<input id="valor" type="number">
+
+<button onclick="gerar()">Gerar Orçamento</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+function gerar(){
+
+let cliente = document.getElementById("cliente").value
+let desc = document.getElementById("descricao").value
+let qtd = document.getElementById("qtd").value
+let valor = document.getElementById("valor").value
+
+let total = qtd * valor
+
+document.getElementById("resultado").innerHTML =
+
+"<h3>Orçamento</h3>" +
+
+"<p><b>Cliente:</b> "+cliente+"</p>" +
+
+"<p><b>Serviço:</b> "+desc+"</p>" +
+
+"<p><b>Quantidade:</b> "+qtd+"</p>" +
+
+"<p><b>Valor Unitário:</b> R$ "+valor+"</p>" +
+
+"<h2>Total: R$ "+total+"</h2>"
+
+}
+
+</script>
+
+</body>
+</html>
